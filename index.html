@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="四张 GPU 的调度演示，可查看队列、申请任务及登记预约。">
+<title>实验室 GPU 资源共享平台</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-content">
+    <div class="brand"><span class="brandmark" aria-hidden="true"></span><div>实验室算力台<small>GPU 资源共享平台</small></div></div>
+    <div class="toolbar"><span class="demo-label"><i></i>模拟演示</span><button id="reset" class="quiet" type="button">重置演示</button></div>
+  </div>
+</header>
+<main>
+  <div class="lead">
+    <div><h1>GPU 资源总览</h1><p>查看设备状态、待运行任务和预约日程。</p></div>
+    <div class="actions"><button id="book" type="button">登记预约</button><button class="primary" id="apply" type="button">＋ 申请任务</button></div>
+  </div>
+  <section class="resource" aria-labelledby="pool-title">
+    <div class="resource-head"><h2 id="pool-title">共享资源池 <small>4 张卡 · 单节点</small></h2><div id="timebar"></div></div>
+    <div id="cards" class="cards"></div>
+  </section>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <section class="workbench" aria-label="共享调度工作台">
+    <div class="work-top"><div class="tabs" aria-label="切换列表">
+      <button id="queue-tab" type="button" aria-pressed="true" data-tab="queue">任务队列 <span id="queue-count"></span></button>
+      <button id="bookings-tab" type="button" aria-pressed="false" data-tab="bookings">预约登记 <span id="booking-count"></span></button>
+    </div><button id="advance" class="advance" type="button">推进到下一事件</button></div>
+    <div id="content"></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
